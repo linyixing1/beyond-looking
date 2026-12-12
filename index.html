@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <script>if(!new URLSearchParams(location.search).has("from")){location.replace("./chimes/index.html#home");}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>观看之后 · Beyond Looking</title>
+  <meta name="description" content="从艺术史论出发，探索艺术、技术与商业之间的联系。" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="portfolio.css" />
+</head>
+<body>
+  <div class="intro" id="intro" aria-label="开场动画">
+    <div class="intro-grain" aria-hidden="true"></div>
+
+    <div class="intro-mark" id="introMark">
+      <span class="mark-cn">观看之后</span>
+      <span class="mark-dot">·</span>
+      <span class="mark-en">BEYOND LOOKING</span>
+    </div>
+
+    <div class="intro-split" id="introSplit" aria-hidden="true">
+      <span class="split-left">观看</span>
+      <span class="split-right">之后</span>
+    </div>
+
+    <div class="intro-frame" id="introFrame">
+      <div class="adam-base" aria-hidden="true"></div>
+      <div class="person person-adam" id="personAdam" aria-hidden="true"></div>
+      <div class="person person-god" id="personGod" aria-hidden="true"></div>
+      <span class="touch-glow" id="touchGlow" aria-hidden="true"></span>
+      <span class="crop-mark tl"></span>
+      <span class="crop-mark tr"></span>
+      <span class="crop-mark bl"></span>
+      <span class="crop-mark br"></span>
+    </div>
+
+    <div class="intro-caption" id="introCaption">一次触碰，开始一次观看。</div>
+    <button class="intro-skip" id="introSkip" type="button">跳过开场</button>
+    <div class="intro-rome" id="introRome" aria-hidden="true"></div>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <button class="brand" id="brandBtn" aria-label="返回展览全景">
+      <span class="brand-cn">观看之后</span>
+      <span class="brand-en">Beyond Looking</span>
+    </button>
+    <nav class="nav" aria-label="主导航">
+      <button type="button" data-view="overview">展览全景</button>
+      <button type="button" data-view="resume">简历</button>
+      <button type="button" data-view="contact">联系</button>
+    </nav>
+  </header>
+
+  <main class="gallery" id="gallery">
+    <div class="painting-wrap" id="paintingWrap">
+      <img
+        class="painting"
+        id="painting"
+        src="assets/modern-rome.jpg"
+        alt="帕尼尼《现代罗马》：一间挂满罗马建筑画的收藏室"
+      />
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="hotspots" id="hotspots"></div>
+
+      <div class="title-plaque" id="titlePlaque">
+        <span class="plaque-name" id="plaqueName">你的名字</span>
+        <span class="plaque-line"></span>
+        <span class="plaque-sub" id="plaqueSub">从艺术史论出发<br />探索艺术、技术与商业</span>
+      </div>
+
+      <div class="enter-hint" id="enterHint">
+        <span class="hint-dot"></span>
+        走近画框，进入我的收藏室
+      </div>
+    </div>
+
+    <div class="mobile-entries" id="mobileEntries" aria-label="展览入口"></div>
+  </main>
+
+  <div class="portal" id="portal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="portalTitle">
+    <div class="portal-art" id="portalArt" aria-hidden="true"></div>
+    <div class="portal-veil" aria-hidden="true"></div>
+    <div class="portal-frame" aria-hidden="true"></div>
+    <div class="portal-sweep" id="portalSweep" aria-hidden="true"></div>
+    <div class="portal-content" id="portalContent"></div>
+    <button class="portal-close" id="portalClose" type="button">
+      <span class="close-arrow">←</span> 退回画中
+      <span class="close-key">Esc</span>
+    </button>
+  </div>
+
+  <script src="content.js"></script>
+  <script src="intro.js"></script>
+  <script src="hotspot-ornaments.js"></script>
+  <script src="portfolio-data.js"></script>
+  <script src="portfolio.js"></script>
+  <script src="script.js"></script>
+  <script src="curtain-motion.js"></script>
+  <script src="figure-motion.js"></script>
+</body>
+</html>

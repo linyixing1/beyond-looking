@@ -1,0 +1,899 @@
+:root {
+  --wall: #100d0b;
+  --wall-2: #1b1612;
+  --paper: #f2ece1;
+  --muted: #b7a992;
+  --gold: #c9a86a;
+  --gold-soft: rgba(201, 168, 106, 0.4);
+  --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --ease: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 50% 40%, #1d1814 0%, var(--wall) 70%);
+  color: var(--paper);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+button { font: inherit; color: inherit; }
+
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.16;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+
+/* ---------- 固定导航 ---------- */
+.topbar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 30;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(20px, 4vw, 64px);
+  background: linear-gradient(to bottom, rgba(12, 9, 7, 0.9), rgba(12, 9, 7, 0));
+}
+
+.brand {
+  border: 0;
+  background: none;
+  padding: 6px 0;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.brand-cn { font-family: var(--serif); font-size: 20px; letter-spacing: 0.24em; }
+.brand-en { font-size: 10px; letter-spacing: 0.22em; color: var(--muted); text-transform: uppercase; }
+
+.nav { display: flex; gap: clamp(16px, 2.6vw, 38px); }
+.nav button {
+  border: 0;
+  background: none;
+  padding: 8px 2px;
+  cursor: pointer;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: rgba(242, 236, 225, 0.66);
+  position: relative;
+  transition: color 0.3s ease;
+}
+.nav button::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 2px;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease);
+}
+.nav button:hover, .nav button.is-current { color: var(--paper); }
+.nav button:hover::after, .nav button.is-current::after { transform: scaleX(1); }
+
+/* ---------- 画作舞台 ---------- */
+.gallery {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 92px 4vw 40px;
+}
+
+.painting-wrap {
+  position: relative;
+  width: min(90vw, calc((100vh - 132px) * 1.294));
+  aspect-ratio: 3811 / 2946;
+  transition: transform 0.9s var(--ease), filter 0.9s var(--ease), opacity 0.9s var(--ease);
+  transform-origin: center center;
+}
+
+.painting-wrap.is-receding {
+  transform: scale(1.08);
+  filter: blur(3px) brightness(0.55);
+  opacity: 0.5;
+}
+
+.painting {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  box-shadow: 0 34px 90px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(201, 168, 106, 0.18);
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(8, 6, 4, 0.5) 100%);
+}
+
+/* 标题落在左上方的红色帷幕上 */
+.title-plaque {
+  position: absolute;
+  left: 4.2%;
+  top: 5.5%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #f6efe2;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+}
+.plaque-name { font-family: var(--serif); font-size: clamp(20px, 2.4vw, 40px); letter-spacing: 0.24em; }
+.plaque-line { width: 34px; height: 1px; background: var(--gold); }
+.plaque-sub { font-size: clamp(9px, 0.9vw, 12px); line-height: 1.9; letter-spacing: 0.16em; color: rgba(246, 239, 226, 0.76); }
+
+.enter-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 3.2%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: rgba(255, 250, 240, 0.8);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+  white-space: nowrap;
+  transition: opacity 0.6s ease;
+}
+.hint-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 5px rgba(201, 168, 106, 0.18);
+  animation: pulse 2.6s ease-in-out infinite;
+}
+.painting-wrap.is-receding .enter-hint { opacity: 0; }
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(201, 168, 106, 0.12); }
+  50% { box-shadow: 0 0 0 10px rgba(201, 168, 106, 0.02); }
+}
+
+/* ---------- 四个入口 ---------- */
+.hotspots { position: absolute; inset: 0; }
+
+.hotspot {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+  width: var(--frame-w, 10%);
+  height: var(--frame-h, 14%);
+  border: 0;
+  border-radius: 1px;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  overflow: visible;
+  -webkit-tap-highlight-color: transparent;
+}
+.hotspot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("assets/modern-rome.jpg");
+  background-size: var(--art-size);
+  background-position: var(--art-position);
+  background-repeat: no-repeat;
+  border-radius: inherit;
+  outline: 1px solid rgba(230, 199, 132, 0.34);
+  box-shadow: 0 0 12px rgba(224, 181, 94, 0.24), inset 0 0 12px rgba(240, 201, 125, 0.18);
+  filter: brightness(1.32) saturate(1.06);
+  pointer-events: none;
+  animation: artwork-glow 5.8s ease-in-out infinite;
+  animation-delay: var(--glow-delay, 0s);
+  transition: filter 0.45s ease, box-shadow 0.45s ease, outline-color 0.45s ease;
+}
+.hotspot::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 4px; height: 4px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #f7dfa0;
+  box-shadow: 0 0 8px 2px rgba(239, 201, 124, 0.55);
+  opacity: 0.78;
+  pointer-events: none;
+}
+.hotspot:hover, .hotspot:focus-visible { outline: none; z-index: 5; }
+.hotspot:hover::before, .hotspot:focus-visible::before {
+  animation: none;
+  opacity: 1;
+  filter: brightness(1.55) saturate(1.1);
+  outline-color: rgba(248, 220, 157, 0.88);
+  box-shadow: 0 0 23px rgba(229, 182, 91, 0.58), inset 0 0 16px rgba(247, 211, 142, 0.26);
+}
+@keyframes artwork-glow {
+  0%, 100% { opacity: 0.36; }
+  50% { opacity: 0.86; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hotspot::before { animation: none; opacity: 0.6; }
+}
+
+.hotspot-label {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 14px);
+  transform: translate(-50%, 8px);
+  width: max-content;
+  min-width: 176px;
+  padding: 11px 15px 12px;
+  text-align: left;
+  background: rgba(16, 12, 9, 0.93);
+  border: 1px solid rgba(201, 168, 106, 0.38);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s var(--ease);
+}
+.hotspot.label-above .hotspot-label { top: auto; bottom: calc(100% + 14px); transform: translate(-50%, -8px); }
+.hotspot:hover .hotspot-label, .hotspot:focus-visible .hotspot-label {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.hotspot-label .label-num { font-size: 9px; letter-spacing: 0.2em; color: var(--gold); }
+.hotspot-label .label-title { display: block; font-family: var(--serif); font-size: 15px; letter-spacing: 0.08em; margin: 5px 0 3px; }
+.hotspot-label .label-sub { display: block; font-size: 10px; color: rgba(242, 236, 225, 0.56); letter-spacing: 0.08em; }
+
+/* ---------- 手机端入口 ---------- */
+.mobile-entries { display: none; }
+
+/* ---------- 穿越画框后的空间 ---------- */
+.portal {
+  position: fixed;
+  left: 0; top: 0;
+  width: 0; height: 0;
+  z-index: 40;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+  background: var(--wall);
+}
+.portal.is-active { visibility: visible; pointer-events: auto; }
+
+.portal-art {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-color: #1a1510;
+  will-change: background-size, background-position, filter;
+}
+.portal-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(28, 22, 16, 0.35), rgba(8, 6, 4, 0.88) 80%),
+    linear-gradient(180deg, rgba(10, 8, 6, 0.35), rgba(10, 8, 6, 0.8));
+  opacity: 0;
+  transition: opacity 0.7s ease 0.1s;
+}
+.portal.is-open .portal-veil { opacity: 1; }
+
+.portal-frame {
+  position: absolute;
+  inset: 22px;
+  border: 1px solid rgba(201, 168, 106, 0.32);
+  opacity: 0;
+  transition: opacity 0.7s ease 0.35s;
+  pointer-events: none;
+}
+.portal-frame::before, .portal-frame::after {
+  content: "";
+  position: absolute;
+  width: 22px; height: 22px;
+  border: 1px solid var(--gold);
+}
+.portal-frame::before { left: -1px; top: -1px; border-right: 0; border-bottom: 0; }
+.portal-frame::after { right: -1px; bottom: -1px; border-left: 0; border-top: 0; }
+.portal.is-open .portal-frame { opacity: 1; }
+
+.portal-sweep {
+  position: absolute;
+  inset: -30%;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 245, 220, 0.22) 50%, transparent 58%);
+  transform: translateX(-60%);
+}
+.portal.is-travelling .portal-sweep {
+  animation: sweep 0.9s var(--ease) forwards;
+}
+@keyframes sweep {
+  0% { opacity: 0; transform: translateX(-70%); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(70%); }
+}
+
+.portal-content {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  padding: clamp(78px, 10vh, 120px) clamp(28px, 8vw, 140px) 120px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.65s ease 0.08s, transform 0.75s var(--ease) 0.08s;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201, 168, 106, 0.4) transparent;
+}
+.portal.is-open .portal-content { opacity: 1; transform: none; }
+
+.content-inner { max-width: 940px; margin: 0 auto; }
+.content-kicker {
+  display: flex; align-items: center; gap: 14px;
+  font-size: 10px; letter-spacing: 0.28em; color: var(--gold);
+  text-transform: uppercase;
+}
+.content-kicker::after { content: ""; height: 1px; width: 60px; background: var(--gold-soft); }
+.content-title {
+  font-family: var(--serif);
+  font-size: clamp(38px, 6vw, 76px);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  margin: 22px 0 18px;
+  line-height: 1.15;
+}
+.content-lead {
+  font-family: var(--serif);
+  font-size: clamp(16px, 1.8vw, 23px);
+  line-height: 1.9;
+  color: rgba(242, 236, 225, 0.85);
+  max-width: 640px;
+  margin: 0 0 46px;
+}
+.content-rule { width: 100%; height: 1px; background: linear-gradient(90deg, var(--gold-soft), transparent); margin-bottom: 34px; }
+
+.profile-row {
+  display: flex;
+  gap: 34px;
+  align-items: flex-start;
+  margin: 0 0 42px;
+}
+.profile-photo { margin: 0; flex: 0 0 172px; }
+.profile-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 340 / 450;
+  object-fit: cover;
+  filter: sepia(0.12) saturate(0.88) contrast(1.04);
+  border: 1px solid rgba(201, 168, 106, 0.5);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+}
+.profile-photo figcaption {
+  margin-top: 12px;
+  font-size: 10px;
+  line-height: 1.7;
+  letter-spacing: 0.08em;
+  color: rgba(242, 236, 225, 0.5);
+}
+.profile-copy p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 2.1;
+  color: rgba(242, 236, 225, 0.72);
+  max-width: 620px;
+}
+
+.content-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.content-card {
+  border: 1px solid rgba(201, 168, 106, 0.2);
+  background: linear-gradient(150deg, rgba(255, 247, 230, 0.055), rgba(255, 247, 230, 0.012));
+  padding: 28px 26px 30px;
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.4s ease, transform 0.5s var(--ease), background 0.4s ease;
+}
+.content-card:hover {
+  border-color: rgba(201, 168, 106, 0.55);
+  transform: translateY(-5px);
+  background: linear-gradient(150deg, rgba(255, 247, 230, 0.09), rgba(255, 247, 230, 0.02));
+}
+.card-label { font-size: 10px; letter-spacing: 0.2em; color: var(--gold); }
+.card-title { font-family: var(--serif); font-size: 22px; line-height: 1.45; margin: 18px 0 12px; letter-spacing: 0.04em; }
+.card-text { font-size: 13px; line-height: 1.95; color: rgba(242, 236, 225, 0.62); margin: 0; }
+.content-foot {
+  margin-top: 52px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(201, 168, 106, 0.16);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: rgba(242, 236, 225, 0.42);
+}
+
+.portal-close {
+  position: fixed;
+  right: clamp(24px, 5vw, 72px);
+  bottom: clamp(24px, 5vh, 52px);
+  z-index: 3;
+  border: 1px solid rgba(201, 168, 106, 0.38);
+  background: rgba(16, 12, 9, 0.72);
+  backdrop-filter: blur(8px);
+  padding: 13px 18px;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s ease 0.25s, transform 0.5s var(--ease) 0.25s, border-color 0.3s ease;
+}
+.portal.is-open .portal-close { opacity: 1; transform: none; }
+.portal-close:hover { border-color: var(--gold); }
+.close-arrow { color: var(--gold); margin-right: 8px; }
+.close-key { margin-left: 14px; font-size: 9px; color: rgba(242, 236, 225, 0.4); border: 1px solid rgba(242, 236, 225, 0.2); padding: 2px 5px; }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 760px) {
+  body { overflow-y: auto; }
+  .topbar { height: 64px; padding: 0 18px; }
+  .brand-cn { font-size: 16px; letter-spacing: 0.16em; }
+  .brand-en { display: none; }
+  .nav { gap: 14px; }
+  .nav button { font-size: 11px; letter-spacing: 0.08em; }
+
+  .gallery { height: auto; min-height: 100%; display: block; padding: 84px 0 60px; }
+  .painting-wrap { width: 104vw; margin-left: -2vw; }
+  .hotspots { display: none; }
+  .enter-hint { bottom: -30px; }
+  .title-plaque { left: 7%; top: 5%; }
+
+  .mobile-entries { display: grid; gap: 10px; margin: 66px 22px 0; }
+  .mobile-entry {
+    display: flex; align-items: baseline; gap: 16px;
+    border: 1px solid rgba(201, 168, 106, 0.28);
+    background: rgba(255, 247, 230, 0.03);
+    padding: 18px 20px;
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+  }
+  .mobile-entry .m-num { font-size: 10px; letter-spacing: 0.16em; color: var(--gold); }
+  .mobile-entry .m-title { font-family: var(--serif); font-size: 19px; letter-spacing: 0.08em; }
+  .mobile-entry .m-sub { margin-left: auto; font-size: 10px; color: rgba(242, 236, 225, 0.45); }
+
+  .portal-content { padding: 84px 24px 110px; }
+  .content-title { font-size: 40px; }
+  .profile-row { gap: 20px; margin-bottom: 32px; }
+  .profile-photo { flex: 0 0 104px; }
+  .profile-copy p { font-size: 12px; line-height: 1.95; }
+  .content-grid { grid-template-columns: 1fr; }
+  .portal-close { right: 20px; bottom: 20px; font-size: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ---------- 开场：Contra 节奏 + 创造亚当 ---------- */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #efe9df;
+  color: #2b2723;
+  transition: opacity 0.9s ease;
+}
+.intro.is-gone { display: none; }
+
+.intro-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.14;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.3'/%3E%3C/svg%3E");
+}
+
+.intro-mark {
+  position: absolute;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.8s ease, transform 0.9s var(--ease);
+}
+.intro.is-mark .intro-mark { opacity: 1; transform: none; }
+.intro.is-split .intro-mark { opacity: 0; transform: scale(1.08); }
+.mark-cn { font-family: var(--serif); font-size: clamp(34px, 5vw, 72px); letter-spacing: 0.2em; }
+.mark-dot { color: #a99a84; font-size: 0.7em; }
+.mark-en { font-size: clamp(10px, 1.1vw, 15px); letter-spacing: 0.32em; color: #4d463d; }
+
+.intro-split {
+  position: absolute;
+  width: min(86vw, 1180px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.8s ease 0.15s;
+  pointer-events: none;
+}
+.intro.is-split .intro-split { opacity: 1; }
+.split-left, .split-right {
+  font-family: var(--serif);
+  font-size: clamp(26px, 3.6vw, 54px);
+  letter-spacing: 0.18em;
+  color: #2b2723;
+}
+
+.intro-frame {
+  position: relative;
+  width: min(54vw, 760px);
+  aspect-ratio: 2200 / 998;
+  opacity: 0;
+  transform: scale(0.93);
+  transition: opacity 0.85s ease, transform 1.1s var(--ease);
+  background: #dfd7c8;
+}
+.intro.is-split .intro-frame { opacity: 1; transform: none; }
+
+/* 背景完整，两个人物各自带着周边背景相向靠近 */
+.adam-base {
+  position: absolute;
+  inset: 0;
+  background-image: url("assets/adam-bg-people.jpg");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+.person {
+  position: absolute;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  transition: left 2.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: left;
+}
+.person-adam {
+  left: 0%;
+  top: 18.04%;
+  width: 40.91%;
+  height: 81.96%;
+  background-image: url("assets/person-adam.png");
+}
+.person-god {
+  left: 37.73%;
+  top: 0%;
+  width: 62.27%;
+  height: 95.19%;
+  background-image: url("assets/person-god.png");
+}
+.intro.is-hands .person-adam { left: 1.36%; }
+.intro.is-hands .person-god { left: 36.36%; }
+
+.touch-glow {
+  position: absolute;
+  left: 38.5%;
+  top: 46%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fffaf0;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.intro.is-touch .touch-glow { animation: touch-flash 1.4s ease-out; }
+@keyframes touch-flash {
+  0% { opacity: 0; box-shadow: 0 0 0 0 rgba(255, 240, 200, 0.9); }
+  18% { opacity: 1; box-shadow: 0 0 0 14px rgba(255, 240, 200, 0.55); }
+  100% { opacity: 0; box-shadow: 0 0 0 56px rgba(255, 240, 200, 0); }
+}
+
+.crop-mark {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 0 solid #2b2723;
+  pointer-events: none;
+}
+.crop-mark.tl { left: -15px; top: -15px; border-left-width: 1px; border-top-width: 1px; }
+.crop-mark.tr { right: -15px; top: -15px; border-right-width: 1px; border-top-width: 1px; }
+.crop-mark.bl { left: -15px; bottom: -15px; border-left-width: 1px; border-bottom-width: 1px; }
+.crop-mark.br { right: -15px; bottom: -15px; border-right-width: 1px; border-bottom-width: 1px; }
+
+.intro-caption {
+  position: absolute;
+  bottom: 11vh;
+  font-family: var(--serif);
+  font-size: clamp(12px, 1.1vw, 15px);
+  letter-spacing: 0.3em;
+  color: #4d463d;
+  opacity: 0;
+  transition: opacity 0.9s ease 0.2s;
+}
+.intro.is-touch .intro-caption { opacity: 1; }
+
+.intro-skip {
+  position: absolute;
+  right: 32px;
+  top: 26px;
+  border: 0;
+  background: none;
+  color: #6b6256;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  cursor: pointer;
+  z-index: 3;
+}
+.intro-skip:hover { color: #2b2723; }
+
+.intro-rome {
+  position: fixed;
+  inset: 0;
+  background-image: url("assets/modern-rome.jpg");
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.05s ease;
+}
+.intro.is-expand .intro-rome { opacity: 1; }
+.intro.is-expand .intro-split,
+.intro.is-expand .intro-caption,
+.intro.is-expand .intro-mark { opacity: 0; transition: opacity 0.45s ease; }
+
+@media (max-width: 760px) {
+  .intro-frame { width: 84vw; }
+  .intro-split {
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    flex-direction: column;
+    justify-content: center;
+    gap: 46vh;
+  }
+  .split-left, .split-right { font-size: 24px; }
+  .mark-cn { font-size: 34px; }
+  .mark-en { font-size: 9px; }
+  .intro-caption { bottom: 14vh; font-size: 11px; }
+  .intro-skip { right: 18px; top: 18px; font-size: 10px; }
+  .person-adam { left: 0%; }
+  .person-god { left: 37.73%; }
+  .intro.is-hands .person-adam { left: 1.36%; }
+  .intro.is-hands .person-god { left: 36.36%; }
+}
+
+/* Painted red canopy: local flowing folds above the original painting. */
+.curtain-motion {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .curtain-motion { display: none; }
+}
+
+/* Follow the original garden painting's four perspective corners. */
+.hotspot.has-frame-polygon { pointer-events: none; }
+.hotspot.has-frame-polygon::before {
+  clip-path: var(--frame-clip);
+  outline: none;
+  box-shadow: none;
+}
+.hotspot-hit {
+  position: absolute;
+  inset: 0;
+  clip-path: var(--frame-clip);
+  pointer-events: auto;
+}
+.hotspot-frame-edge {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: rgba(239, 206, 139, 0.65);
+  stroke-width: 0.8px;
+  filter: drop-shadow(0 0 4px rgba(229, 182, 91, 0.6));
+  animation: artwork-glow 5.8s ease-in-out infinite;
+  animation-delay: var(--glow-delay, 0s);
+}
+.hotspot:hover .hotspot-frame-edge, .hotspot:focus-visible .hotspot-frame-edge {
+  animation: none;
+  opacity: 1;
+  stroke: rgba(248, 220, 157, 0.95);
+  filter: drop-shadow(0 0 7px rgba(229, 182, 91, 0.85));
+}
+@media (prefers-reduced-motion: reduce) {
+  .hotspot-frame-edge { animation: none; opacity: 0.6; }
+}
+
+/* Continue the forward camera move from the curtain page, with identical crop. */
+body.is-gallery-arriving { overflow: hidden; }
+body.is-gallery-arriving .painting-wrap {
+  transform: scale(0.78);
+  transform-origin: 52% 58%;
+  filter: brightness(0.98);
+  transition: none;
+  will-change: transform;
+}
+body.is-gallery-arriving .topbar,
+body.is-gallery-arriving .hotspots,
+body.is-gallery-arriving .title-plaque,
+body.is-gallery-arriving .enter-hint,
+body.is-gallery-arriving .mobile-entries { opacity: 0; }
+body.is-gallery-arriving.is-gallery-in-motion .painting-wrap {
+  animation: gallery-walk-in 1.6s cubic-bezier(0.2, 0.25, 0.3, 1) both;
+}
+body.is-gallery-arriving.is-gallery-in-motion .topbar,
+body.is-gallery-arriving.is-gallery-in-motion .hotspots,
+body.is-gallery-arriving.is-gallery-in-motion .title-plaque,
+body.is-gallery-arriving.is-gallery-in-motion .enter-hint,
+body.is-gallery-arriving.is-gallery-in-motion .mobile-entries {
+  animation: gallery-details-appear 0.65s ease 0.8s both;
+}
+@keyframes gallery-walk-in {
+  0% { transform: translateY(0) scale(0.78); filter: brightness(0.98); }
+  24% { transform: translateY(3px) scale(0.846); }
+  47% { transform: translateY(-1px) scale(0.907); }
+  72% { transform: translateY(2px) scale(0.964); }
+  100% { transform: translateY(0) scale(1); filter: brightness(1); }
+}
+@keyframes gallery-details-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.is-gallery-arriving .painting-wrap { transform: none; filter: none; }
+}
+
+/* Three aged-gilt Baroque variations, fitted to the source painting. */
+.hotspot.has-rococo-frame::before {
+  outline: none;
+  box-shadow: none;
+  filter: brightness(1.18) saturate(0.94);
+  animation: artwork-glow 8s ease-in-out infinite;
+  animation-delay: var(--glow-delay, 0s);
+}
+.hotspot.has-rococo-frame::after, .hotspot.hotspot-sculpture::after { display: none; }
+.rococo-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0.84;
+  filter: drop-shadow(0 0.5px 0.65px rgba(24, 18, 10, 0.5)) drop-shadow(0 0 3px rgba(223, 190, 126, 0.24));
+  animation: baroque-ember-glow 8s ease-in-out infinite;
+  animation-delay: var(--glow-delay, 0s);
+  transition: filter 0.4s, opacity 0.4s;
+}
+.hotspot:hover .rococo-frame, .hotspot:focus-visible .rococo-frame {
+  animation: none;
+  opacity: 1;
+  filter: brightness(1.17) drop-shadow(0 0 7px rgba(224, 191, 124, 0.52));
+}
+.hotspot.has-rococo-frame:hover::before, .hotspot.has-rococo-frame:focus-visible::before {
+  animation: none;
+  opacity: 1;
+  filter: brightness(1.3) saturate(0.98);
+}
+.hotspot.hotspot-sculpture::before { display: none; }
+.sculpture-light {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0.72;
+  filter: brightness(1.32) saturate(0.88) contrast(1.03) drop-shadow(0 0 3px rgba(245, 222, 172, 0.18));
+  animation: marble-ember-glow 8s ease-in-out infinite;
+  animation-delay: var(--glow-delay, 0s);
+  transition: filter 0.45s, opacity 0.45s;
+}
+.hotspot:hover .sculpture-light, .hotspot:focus-visible .sculpture-light {
+  animation: none;
+  opacity: 0.95;
+  filter: brightness(1.5) saturate(0.85) contrast(1.04) drop-shadow(0 0 6px rgba(245, 224, 176, 0.3));
+}
+
+/* Long, phase-shifted breaths: a quiet invitation to interact. */
+@keyframes baroque-ember-glow {
+  0%, 100% {
+    opacity: 0.8;
+    filter: brightness(1.02) drop-shadow(0 0.5px 0.65px rgba(24, 18, 10, 0.5)) drop-shadow(0 0 2px rgba(223, 190, 126, 0.16));
+  }
+  50% {
+    opacity: 0.96;
+    filter: brightness(1.13) drop-shadow(0 0.5px 0.65px rgba(24, 18, 10, 0.5)) drop-shadow(0 0 6px rgba(223, 190, 126, 0.38));
+  }
+}
+@keyframes marble-ember-glow {
+  0%, 100% {
+    opacity: 0.62;
+    filter: brightness(1.26) saturate(0.88) contrast(1.03) drop-shadow(0 0 2px rgba(245, 222, 172, 0.12));
+  }
+  50% {
+    opacity: 0.86;
+    filter: brightness(1.4) saturate(0.88) contrast(1.03) drop-shadow(0 0 5px rgba(245, 222, 172, 0.26));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hotspot.has-rococo-frame::before,
+  .rococo-frame, .sculpture-light { animation: none; }
+}
+
+/* Local gold dust follows each actual frame / marble contour. */
+.interaction-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: visible;
+  opacity: 0.88;
+  pointer-events: none !important;
+  transition: opacity 0.4s, filter 0.4s;
+}
+.interaction-particle {
+  position: absolute;
+  left: var(--particle-x);
+  top: var(--particle-y);
+  width: var(--particle-size);
+  height: var(--particle-size);
+  border-radius: 50%;
+  background: #ffe8b1;
+  box-shadow: 0 0 3px 0.6px rgba(255, 220, 145, 0.9), 0 0 8px rgba(231, 177, 76, 0.65);
+  pointer-events: none !important;
+  animation: gallery-gold-dust var(--particle-duration) linear var(--particle-delay) infinite both;
+}
+.interaction-particle--star::before,
+.interaction-particle--star::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(90deg, transparent, #fff4ce, transparent);
+  pointer-events: none;
+}
+.interaction-particle--star::before { width: 7px; height: 1px; }
+.interaction-particle--star::after { width: 1px; height: 7px; background: linear-gradient(transparent, #fff4ce, transparent); }
+.hotspot-label { z-index: 3; }
+.hotspot:hover .interaction-particles, .hotspot:focus-visible .interaction-particles {
+  opacity: 1;
+  filter: brightness(1.2);
+}
+@keyframes gallery-gold-dust {
+  0% {
+    opacity: 0;
+    transform: translate(var(--particle-start-x), var(--particle-start-y)) scale(0.45);
+  }
+  18% { opacity: 0.9; }
+  38% { opacity: 0.55; }
+  54% { opacity: 1; }
+  72% { opacity: 0.6; }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--particle-start-x) + var(--particle-dx)), calc(var(--particle-start-y) + var(--particle-dy))) scale(0.25);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .interaction-particles { display: none; }
+  .interaction-particle { animation: none; }
+}

@@ -1,0 +1,6 @@
+{
+  "asset": "vintage-cinema-camera.png",
+  "mode": "Built-in image_gen, reference-based transparent image edit",
+  "reference": "User-provided vintage twin-reel motion-picture camera on a wooden tripod",
+  "prompt": "Isolate the full-length vintage twin-reel movie camera and its wooden tripod, preserving the three-quarter viewing angle, aged black-green metal, brass hardware and photographic patina. Remove all loose film strips and the background, reconstruct small tripod areas hidden by the strips, preserve both reel housings and the left-facing lens. Entire tripod and feet visible with transparent padding. Soft upper-left lighting, no lettering, no floor shadow, genuine transparent alpha."
+}
