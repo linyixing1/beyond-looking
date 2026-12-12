@@ -20,7 +20,7 @@
   var __privateAdd = (obj, member, value) => member.has(obj) ? __typeError("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
   var __privateMethod = (obj, member, method) => (__accessCheck(obj, member, "access private method"), method);
 
-  // contributions.js
+  // outputs/beyond-looking-github/chimes/contributions.js
   var contributions_exports = {};
   __export(contributions_exports, {
     MAX_ENTRIES: () => MAX_ENTRIES,
@@ -159,7 +159,7 @@
   }
   var STORAGE_KEY, MAX_NAME_LEN, MAX_ENTRIES, TARGET_CELL_PX, SEED_CONTRIBUTIONS, COUNTRY_NAMES, COUNTRY_ALIASES, COUNTRY_LOOKUP;
   var init_contributions = __esm({
-    "contributions.js"() {
+    "outputs/beyond-looking-github/chimes/contributions.js"() {
       STORAGE_KEY = "budarina-contributions";
       MAX_NAME_LEN = 40;
       MAX_ENTRIES = 64;
@@ -485,7 +485,7 @@
     }
   });
 
-  // pane-stub.js
+  // outputs/beyond-looking-github/chimes/pane-stub.js
   var StubNode = class _StubNode {
     constructor() {
       this.hidden = true;
@@ -530,7 +530,7 @@
   var Pane = class extends StubNode {
   };
 
-  // utils.js
+  // outputs/beyond-looking-github/chimes/utils.js
   function smoothstep(edge0, edge1, x) {
     const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
     return t * t * (3 - 2 * t);
@@ -539,7 +539,7 @@
     return col * gridH + row;
   }
 
-  // countries.js
+  // outputs/beyond-looking-github/chimes/countries.js
   var COUNTRIES = {
     vietnam: {
       id: "vietnam",
@@ -1026,7 +1026,7 @@
     return text[index % text.length] || " ";
   }
 
-  // chimes.js
+  // outputs/beyond-looking-github/chimes/chimes.js
   var COUNTRY_CHIMES = {
     // Lower bronze bells — longer sustain, darker partials
     china: {
@@ -1470,7 +1470,7 @@
   };
   var chimes = new StringChimes();
 
-  // build-entry.js
+  // outputs/beyond-looking-github/chimes/build-entry.js
   var contribApi = null;
   var contribApiPromise = null;
   var CONTRIB_FALLBACK = {
@@ -2270,6 +2270,7 @@
         this.grabbedParticle.pos.reset(x, y);
         this.grabbedParticle.oldPos.reset(x, y);
         this.dragLastX = x;
+        if (this.dragStartX != null && Math.abs(x - this.dragStartX) > CONFIG.width * 0.45) enterRome();
       }
       let nearest = null;
       let nearestLs = Infinity;

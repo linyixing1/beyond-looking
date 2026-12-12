@@ -2206,3 +2206,8 @@ body.is-opening .drag-hint { opacity: 0; }
   .drag-hint__text { font-size: 11px; letter-spacing: 0.16em; }
   .drag-hint__arrow { width: 38px; }
 }
+
+/* A direct, keyboard-accessible entrance alongside the interactive curtain. */
+.enter-gallery { display:inline-flex; align-items:center; justify-content:center; margin-top:20px; padding:11px 20px; min-height:44px; border:1px solid rgba(55,42,29,.45); color:#372a1d; background:rgba(255,255,255,.2); font-family:inherit; font-size:14px; letter-spacing:.12em; text-decoration:none; pointer-events:auto; transition:background .2s ease; }
+.enter-gallery:hover { background:rgba(255,255,255,.55); }
+.enter-gallery:focus-visible { outline:2px solid #6b5336; outline-offset:5px; }

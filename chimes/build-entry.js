@@ -941,6 +941,7 @@ class Input {
       this.grabbedParticle.pos.reset(x, y);
       this.grabbedParticle.oldPos.reset(x, y);
       this.dragLastX = x;
+      if (this.dragStartX != null && Math.abs(x - this.dragStartX) > CONFIG.width * 0.45) enterRome();
     }
 
     let nearest = null;
